@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 核销管理后台</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- 管理后台特定样式 -->
+  <style>
+    /* 管理后台导航栏 */
+    .admin-nav {
+      display: flex;
+      background: #F5F5F5;
+      padding: 8px 16px;
+      border-bottom: 1px solid #E0E0E0;
+      gap: 16px;
+    }
+
+    .admin-nav-item {
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #999999;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .admin-nav-item.active {
+      background: #2E7D32;
+      color: #FFFFFF;
+      font-weight: bold;
+    }
+
+    /* 管理后台表格样式 */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 12px;
+      border: 1px solid #E0E0E0;
+      text-align: left;
+    }
+
+    .admin-table th {
+      background: #F5F5F5;
+      font-weight: bold;
+      color: #333333;
+    }
+
+    .admin-table td {
+      color: #666666;
+    }
+
+    /* 管理员信息栏 */
+    .admin-header {
+      background: #2E7D32;
+      color: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .logout-btn {
+      color: #FFFFFF;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* 扫码核销区域 */
+    .scan-area {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 16px;
+      border: 2px solid #2E7D32;
+    }
+
+    .scan-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      background: #2E7D32;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scan-icon svg {
+      width: 48px;
+      height: 48px;
+      color: #FFFFFF;
+    }
+
+    .scan-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333333;
+      margin-bottom: 8px;
+    }
+
+    .scan-desc {
+      font-size: 12px;
+      color: #999999;
+      margin-bottom: 16px;
+    }
+
+    /* 核销结果展示 */
+    .verify-result {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .verify-success {
+      border: 2px solid #4CAF50;
+      background: #E8F5E9;
+    }
+
+    .verify-error {
+      border: 2px solid #FF6B6B;
+      background: #FFEBEE;
+    }
+
+    .result-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-icon.success {
+      background: #4CAF50;
+    }
+
+    .result-icon.error {
+      background: #FF6B6B;
+    }
+
+    .result-icon svg {
+      width: 40px;
+      height: 40px;
+      color: #FFFFFF;
+    }
+
+    .result-title {
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .result-title.success {
+      color: #4CAF50;
+    }
+
+    .result-title.error {
+      color: #FF6B6B;
+    }
+
+    .result-desc {
+      font-size: 12px;
+      color: #999999;
+      text-align: center;
+    }
+
+    /* 核销记录列表 */
+    .verify-record-list {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .record-item {
+      border-bottom: 1px solid #E0E0E0;
+      padding: 12px 0;
+    }
+
+    .record-item:last-child {
+      border-bottom: none;
+    }
+
+    .record-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .record-label {
+      color: #999999;
+    }
+
+    .record-value {
+      color: #333333;
+      font-weight: bold;
+    }
+
+    .offline-tag {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+      background: #FFF3E0;
+      color: #FF9800;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 管理员顶部信息栏 ==================== -->
+    <div class="admin-header">
+      <div class="admin-info">
+        <div class="admin-avatar">
+          <img src="https://via.placeholder.com/32x32/2E7D32/FFFFFF?text=管理员" alt="管理员头像">
+        </div>
+        <span style="font-size: 14px;">核销员：李四</span>
+      </div>
+      <a href="#" class="logout-btn">退出</a>
+    </div>
+
+    <!-- ==================== 管理后台导航栏 ==================== -->
+    <div class="admin-nav">
+      <a href="ticket-mgmt.html" class="admin-nav-item">票务管理</a>
+      <a href="order-mgmt.html" class="admin-nav-item">订单管理</a>
+      <a href="verify-mgmt.html" class="admin-nav-item active">核销管理</a>
+    </div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <div class="page-content">
+      <!-- ==================== 页面标题 ==================== -->
+      <h2 style="font-size: 18px; font-weight: bold; color: #333333; margin-bottom: 16px;">核销管理</h2>
+
+      <!-- ==================== 扫码核销区域 ==================== -->
+      <div class="scan-area">
+        <!-- 扫码图标 -->
+        <div class="scan-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+            <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="12" y1="7" x2="12" y2="17"></line>
+          </svg>
+        </div>
+
+        <!-- 扫码提示 -->
+        <h3 class="scan-title">扫码核销</h3>
+        <p class="scan-desc">点击下方按钮启动扫码器，扫描游客核销码</p>
+
+        <!-- 扫码按钮 -->
+        <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="startScan()">
+          启动扫码器
+        </button>
+
+        <!-- 手动输入核销码入口 -->
+        <div style="margin-top: 16px;">
+          <p style="font-size: 12px; color: #999999; margin-bottom: 8px;">或手动输入核销码：</p>
+          <input type="text" style="width: 100%; padding: 12px; border: 1px solid #E0E0E0; border-radius: 4px; font-size: 14px;" placeholder="输入核销码hash" id="manual-verify-code">
+          <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="manualVerify()">
+            手动核销
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== 核销结果展示(模拟成功场景) ==================== -->
+      <div class="verify-result verify-success" id="verify-result-success" style="display: none;">
+        <!-- 成功图标 -->
+        <div class="result-icon success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <!-- 成功提示 -->
+        <h4 class="result-title success">核销成功！</h4>
+        <p class="result-desc">成人票 × 2张 | 游玩日期：2026-05-09 | 手机号：138****1234</p>
+
+        <!-- 订单详情 -->
+        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #4CAF50;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+            <span style="color: #999999;">订单号</span>
+            <span style="color: #333333; font-weight: bold;">202605091234567890</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+            <span style="color: #999999;">核销时间</span>
+            <span style="color: #333333; font-weight: bold;">2026-05-09 17:30:45</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px;">
+            <span style="color: #999999;">核销员</span>
+            <span style="color: #333333; font-weight: bold;">李四</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 核销结果展示(模拟失败场景) ==================== -->
+      <!--
+      <div class="verify-result verify-error" id="verify-result-error" style="display: none;">
+        <div class="result-icon error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+        <h4 class="result-title error">核销失败！</h4>
+        <p class="result-desc">原因：二维码已过期或无效</p>
+        <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;">请游客刷新核销码</button>
+      </div>
+      -->
+
+      <!-- ==================== 今日核销记录 ==================== -->
+      <div class="verify-record-list">
+        <h3 style="font-size: 14px; font-weight: bold; color: #333333; margin-bottom: 12px;">今日核销记录</h3>
+
+        <!-- 统计信息 -->
+        <div style="background: #F5F5F5; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; font-size: 14px;">
+            <span>今日核销：<strong style="color: #2E7D32;">89</strong>笔</span>
+            <span>离线核销：<strong style="color: #FF9800;">3</strong>笔</span>
+            <span>核销失败：<strong style="color: #FF6B6B;">2</strong>笔</span>
+          </div>
+        </div>
+
+        <!-- 核销记录列表 -->
+        <div class="record-item">
+          <div class="record-row">
+            <span class="record-label">订单号</span>
+            <span class="record-value">20260509...7890</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">票种×数量</span>
+            <span class="record-value">成人票×2张</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">核销时间</span>
+            <span class="record-value">17:30:45</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">状态</span>
+            <span class="status-badge success">成功</span>
+          </div>
+        </div>
+
+        <!-- 离线核销记录(带离线标签) -->
+        <div class="record-item">
+          <div class="record-row">
+            <span class="record-label">订单号</span>
+            <span class="record-value">20260509...7891</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">票种×数量</span>
+            <span class="record-value">成人票×1张</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">核销时间</span>
+            <span class="record-value">17:28:30(离线)</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">状态</span>
+            <span class="offline-tag">离线核销(待同步)</span>
+          </div>
+        </div>
+
+        <!-- 核销失败记录 -->
+        <div class="record-item">
+          <div class="record-row">
+            <span class="record-label">订单号</span>
+            <span class="record-value">20260509...7892</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">票种×数量</span>
+            <span class="record-value">成人票×1张</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">核销时间</span>
+            <span class="record-value">17:25:15</span>
+          </div>
+          <div class="record-row">
+            <span class="record-label">状态</span>
+            <span class="status-badge error">失败(二维码过期)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 离线核销说明 ==================== -->
+      <div style="background: #FFF3E0; padding: 16px; border-radius: 8px; margin-top: 16px;">
+        <h4 style="font-size: 14px; font-weight: bold; color: #FF9800; margin-bottom: 8px;">离线核销说明</h4>
+        <ul style="font-size: 12px; color: #666666; list-style: none;">
+          <li style="margin-bottom: 4px;">• 设备离线时，核销记录本地缓存</li>
+          <li style="margin-bottom: 4px;">• 网络恢复后，自动同步核销记录</li>
+          <li style="margin-bottom: 4px;">• 离线核销成功后，游客端显示"核销成功(已缓存)"</li>
+          <li style="margin-bottom: 4px;">• 网络恢复后，系统校验核销记录有效性</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>青山绿水景区管理后台</p>
+      <p style="margin-top: 8px;">咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    /**
+     * 启动扫码器
+     */
+    function startScan() {
+      // Mock数据：模拟扫码过程
+      showToast("正在启动扫码器...", "info");
+
+      // 模拟扫码成功(1秒后)
+      setTimeout(() => {
+        showToast("扫码成功！", "success");
+
+        // 显示核销成功结果
+        document.getElementById("verify-result-success").style.display = "block";
+
+        // 记录核销日志(Mock)
+        logVerifyRecord("202605091234567890", "success", false);
+      }, 1000);
+
+      // 实际项目中会调用微信扫一扫API
+      // wx.scanQRCode({
+      //   needResult: 1,
+      //   scanType: ["qrCode"],
+      //   success: function (res) {
+      //     const qrCode = res.resultStr;
+      //     verifyTicket(qrCode);
+      //   }
+      // });
+    }
+
+    /**
+     * 手动核销
+     */
+    function manualVerify() {
+      const verifyCode = document.getElementById("manual-verify-code").value;
+
+      if (!verifyCode) {
+        showToast("请输入核销码", "error");
+        return;
+      }
+
+      // Mock数据：模拟手动核销
+      showToast("正在核销...", "info");
+
+      setTimeout(() => {
+        showToast("核销成功！", "success");
+        document.getElementById("verify-result-success").style.display = "block";
+        logVerifyRecord("手动输入", "success", false);
+      }, 1000);
+    }
+
+    /**
+     * 记录核销记录(Mock)
+     * @param {string} orderId 订单号
+     * @param {string} result 核销结果(success/failed)
+     * @param {boolean} isOffline 是否离线核销
+     */
+    function logVerifyRecord(orderId, result, isOffline) {
+      // Mock数据：核销记录会写入verify_record表
+      console.log(`核销记录：订单${orderId} 结果${result} 离线${isOffline}`);
+    }
+
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      initPage();
+      checkAdminLogin();
+    };
+
+    /**
+     * 检查管理员登录状态(模拟)
+     */
+    function checkAdminLogin() {
+      const isLoggedIn = true;
+
+      if (!isLoggedIn) {
+        showToast("请先登录管理后台", "error");
+      }
+    }
+  </script>
+</body>
+</html>

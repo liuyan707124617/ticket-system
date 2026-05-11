@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 微信授权登录</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 品牌露出区域 ==================== -->
+    <div class="brand-section">
+      <!-- Logo(80px高度) - SVG实现避免外部依赖 -->
+      <svg class="logo-large" width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" fill="#2E7D32"/>
+        <path d="M25 55 Q30 35 45 30 Q55 28 60 40 Q62 50 50 55 Q40 58 30 55 Z" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M20 60 Q25 45 35 42 Q45 40 55 50" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.7"/>
+        <circle cx="32" cy="35" r="3" fill="#FFFFFF" opacity="0.6"/>
+      </svg>
+
+      <!-- 景区名称(20pt Bold) -->
+      <h1 class="brand-name">青山绿水景区</h1>
+
+      <!-- 景区描述(辅助信息) -->
+      <p style="font-size: 12px; color: #999999; margin-bottom: 24px;">国家4A级旅游景区</p>
+    </div>
+
+    <!-- ==================== 授权引导区域 ==================== -->
+    <div class="page-content" style="padding-top: 0;">
+      <!-- 官方公众号标识(建立信任) -->
+      <div style="text-align: center; margin-bottom: 32px;">
+        <div style="display: inline-block; padding: 8px 16px; background: #F5F5F5; border-radius: 8px; font-size: 12px; color: #666666;">
+          <span style="color: #2E7D32;">✓</span> 官方公众号认证
+        </div>
+      </div>
+
+      <!-- 微信授权按钮(主CTA) -->
+      <button class="btn btn-primary" style="width: 100%; font-size: 16px; margin-bottom: 24px;" onclick="handleWechatAuth()">
+        微信授权登录
+      </button>
+
+      <!-- 隐私说明文案(灰色小字) -->
+      <div style="text-align: center; padding: 16px;">
+        <p style="font-size: 12px; color: #999999; line-height: 1.6;">
+          授权手机号用于实名制购票<br>
+          防止黄牛囤票，保障您的购票权益
+        </p>
+      </div>
+
+      <!-- 分割线 -->
+      <div style="border-top: 1px solid #E0E0E0; margin: 32px 0;"></div>
+
+      <!-- 为什么需要授权?(折叠面板) -->
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <span class="title">为什么需要授权手机号？</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <ul>
+            <li>实名制购票是国家规定要求</li>
+            <li>防止黄牛批量囤票，保障普通游客购票机会</li>
+            <li>手机号用于订单通知和核销码发送</li>
+            <li>您的隐私信息仅用于票务管理，不会泄露</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 线下购票入口(备选方案) -->
+      <div style="text-align: center; margin-top: 32px;">
+        <p style="font-size: 12px; color: #999999;">
+          授权遇到问题？
+          <a href="#" style="color: #1976D2; text-decoration: none;">前往线下窗口购票</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>青山绿水景区官方公众号</p>
+      <p style="margin-top: 8px;">咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 加载状态Toast ==================== -->
+  <!-- 动态生成，见mock-data.js -->
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="../assets/js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    /**
+     * 微信授权按钮点击处理
+     * 模拟微信授权流程
+     */
+    function handleWechatAuth() {
+      // 显示Logo旋转加载动画
+      const logo = document.querySelector(".logo-large");
+      logo.classList.add("loading-logo");
+
+      // 显示授权中加载文案
+      showToast("正在登录...", "info");
+
+      // 模拟微信授权(1.5秒后成功)
+      simulateAuth(function() {
+        // 移除加载动画
+        logo.classList.remove("loading-logo");
+
+        // 授权成功后跳转到首页
+        navigateTo("home");
+      });
+    }
+
+    /**
+     * 显示骨架屏加载状态
+     * 用于页面初次加载
+     */
+    function showSkeletonLoading() {
+      const brandSection = document.querySelector(".brand-section");
+      brandSection.innerHTML = `
+        <div class="skeleton skeleton-logo"></div>
+        <div class="skeleton skeleton-text" style="width: 60%; margin: 0 auto;"></div>
+        <div class="loading-text">正在加载...</div>
+      `;
+    }
+
+    /**
+     * 折叠面板交互
+     * 继承mock-data.js中的toggleCollapsible函数
+     */
+    // 已在mock-data.js中定义，无需重复
+
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      // 初始化页面容器
+      initPage();
+
+      // 检查是否为微信环境(模拟)
+      checkWechatEnvironment();
+    };
+
+    /**
+     * 检查微信环境(模拟)
+     * 实际项目中需调用微信JSAPI
+     */
+    function checkWechatEnvironment() {
+      // Mock数据：假设在微信环境中
+      const isWechat = true;
+
+      if (!isWechat) {
+        showToast("请在微信中打开此页面", "error");
+      }
+    }
+  </script>
+</body>
+</html>

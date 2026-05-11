@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 支付成功</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 顶部导航 ==================== -->
+    <div class="page-header">
+      <!-- 景区名称(16pt) -->
+      <h1 class="title">青山绿水景区</h1>
+    </div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <div class="page-content">
+      <!-- ==================== 成功动画区域 ==================== -->
+      <div class="success-animation">
+        <!-- 成功图标(森林绿圆圈扩散动画) -->
+        <div class="success-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <!-- 成功标题(18pt Bold) -->
+        <h2 class="success-title">购票成功！</h2>
+
+        <!-- 订单号显示(次要信息) -->
+        <p class="success-desc">订单号：202605091234567890</p>
+      </div>
+
+      <!-- ==================== 订单详情卡片 ==================== -->
+      <div class="order-detail">
+        <div class="detail-row">
+          <span class="detail-label">票种</span>
+          <span class="detail-value">成人票</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">数量</span>
+          <span class="detail-value number">2张</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">金额</span>
+          <span class="detail-value number" style="color: #2E7D32;">¥160</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">游玩日期</span>
+          <span class="detail-value">2026年5月9日</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">支付时间</span>
+          <span class="detail-value number">16:31:12</span>
+        </div>
+      </div>
+
+      <!-- ==================== 入园提醒 ==================== -->
+      <div style="background: #F5F5F5; padding: 16px; border-radius: 8px; margin-top: 16px;">
+        <h4 style="font-size: 14px; font-weight: bold; color: #333333; margin-bottom: 8px;">入园提醒</h4>
+        <ul style="font-size: 12px; color: #999999; list-style: none;">
+          <li style="margin-bottom: 4px;">• 核销码仅当日有效，入园前请刷新查看</li>
+          <li style="margin-bottom: 4px;">• 核销码每30秒自动刷新，防止失效</li>
+          <li style="margin-bottom: 4px;">• 如遇问题请咨询工作人员</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== 固定底部CTA ==================== -->
+    <div class="bottom-cta">
+      <!-- 主CTA：查看核销码按钮 -->
+      <button class="btn btn-primary" onclick="navigateTo('order')" style="margin-bottom: 12px;">
+        查看核销码
+      </button>
+
+      <!-- 辅助按钮：继续购票 -->
+      <button class="btn btn-secondary" onclick="navigateTo('home')">
+        继续购票
+      </button>
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>青山绿水景区官方公众号</p>
+      <p style="margin-top: 8px;">咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      // 初始化页面容器
+      initPage();
+
+      // 播放成功动画(已在CSS中定义)
+      // scale-in动画会在页面加载时自动执行
+
+      // 3秒后自动跳转到订单页(可选)
+      // setTimeout(() => {
+      //   navigateTo('order');
+      // }, 3000);
+    };
+
+    /**
+     * 跳转到订单页
+     * 继承mock-data.js中的navigateTo函数
+     */
+    // 已在mock-data.js中定义
+  </script>
+</body>
+</html>

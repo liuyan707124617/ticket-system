@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 订单管理后台</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- 管理后台特定样式 -->
+  <style>
+    /* 管理后台导航栏 */
+    .admin-nav {
+      display: flex;
+      background: #F5F5F5;
+      padding: 8px 16px;
+      border-bottom: 1px solid #E0E0E0;
+      gap: 16px;
+    }
+
+    .admin-nav-item {
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #999999;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .admin-nav-item.active {
+      background: #2E7D32;
+      color: #FFFFFF;
+      font-weight: bold;
+    }
+
+    /* 管理后台表格样式 */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 12px;
+      border: 1px solid #E0E0E0;
+      text-align: left;
+    }
+
+    .admin-table th {
+      background: #F5F5F5;
+      font-weight: bold;
+      color: #333333;
+    }
+
+    .admin-table td {
+      color: #666666;
+    }
+
+    /* 操作按钮组 */
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .action-btn.view {
+      background: #1976D2;
+      color: #FFFFFF;
+    }
+
+    .action-btn.refund {
+      background: #FF9800;
+      color: #FFFFFF;
+    }
+
+    /* 管理员信息栏 */
+    .admin-header {
+      background: #2E7D32;
+      color: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .logout-btn {
+      color: #FFFFFF;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* 状态标签 */
+    .status-tag {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .status-tag.pending {
+      background: #FFF3E0;
+      color: #FF9800;
+    }
+
+    .status-tag.paid {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .status-tag.verified {
+      background: #E3F2FD;
+      color: #1976D2;
+    }
+
+    .status-tag.refunded {
+      background: #FCE4EC;
+      color: #FF6B6B;
+    }
+
+    .status-tag.cancelled {
+      background: #EEEEEE;
+      color: #999999;
+    }
+
+    /* 搜索筛选区域 */
+    .search-filter {
+      background: #FFFFFF;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-item {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 12px;
+      color: #999999;
+      margin-bottom: 8px;
+    }
+
+    .filter-input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #E0E0E0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .filter-input:focus {
+      border-color: #2E7D32;
+      outline: none;
+    }
+
+    /* 订单详情弹窗(模拟) */
+    .order-detail-modal {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      border: 2px solid #2E7D32;
+    }
+
+    .order-detail-header {
+      font-size: 14px;
+      font-weight: bold;
+      color: #333333;
+      margin-bottom: 12px;
+    }
+
+    .order-detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #E0E0E0;
+    }
+
+    .order-detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: #999999;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      color: #333333;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 管理员顶部信息栏 ==================== -->
+    <div class="admin-header">
+      <div class="admin-info">
+        <div class="admin-avatar">
+          <!-- 管理员头像 - SVG实现 -->
+          <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="16" fill="#FFFFFF"/>
+            <circle cx="16" cy="12" r="5" fill="#2E7D32"/>
+            <path d="M8 26 Q10 18 16 17 Q22 18 24 26" fill="#2E7D32"/>
+          </svg>
+        </div>
+        <span style="font-size: 14px;">票务管理员：张三</span>
+      </div>
+      <a href="#" class="logout-btn">退出</a>
+    </div>
+
+    <!-- ==================== 管理后台导航栏 ==================== -->
+    <div class="admin-nav">
+      <a href="ticket-mgmt.html" class="admin-nav-item">票务管理</a>
+      <a href="order-mgmt.html" class="admin-nav-item active">订单管理</a>
+      <a href="verify-mgmt.html" class="admin-nav-item">核销管理</a>
+    </div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <div class="page-content">
+      <!-- ==================== 页面标题 ==================== -->
+      <h2 style="font-size: 18px; font-weight: bold; color: #333333; margin-bottom: 16px;">订单管理</h2>
+
+      <!-- ==================== 搜索筛选区域 ==================== -->
+      <div class="search-filter">
+        <h3 style="font-size: 14px; font-weight: bold; color: #333333; margin-bottom: 12px;">订单查询</h3>
+
+        <div class="filter-row">
+          <!-- 日期筛选 -->
+          <div class="filter-item">
+            <label class="filter-label">游玩日期</label>
+            <input type="date" class="filter-input" value="2026-05-09" id="filter-date">
+          </div>
+
+          <!-- 手机号筛选 -->
+          <div class="filter-item">
+            <label class="filter-label">手机号</label>
+            <input type="text" class="filter-input" placeholder="输入手机号查询" id="filter-phone">
+          </div>
+
+          <!-- 订单状态筛选 -->
+          <div class="filter-item">
+            <label class="filter-label">订单状态</label>
+            <select class="filter-input" id="filter-status">
+              <option value="">全部</option>
+              <option value="pending">待支付</option>
+              <option value="paid">已支付</option>
+              <option value="verified">已核销</option>
+              <option value="refunded">已退款</option>
+              <option value="cancelled">已取消</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 搜索按钮 -->
+        <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="searchOrders()">
+          搜索
+        </button>
+      </div>
+
+      <!-- ==================== 订单列表 ==================== -->
+      <div style="background: #FFFFFF; border-radius: 8px; padding: 16px;">
+        <h3 style="font-size: 14px; font-weight: bold; color: #333333; margin-bottom: 8px;">订单列表</h3>
+
+        <!-- 统计信息 -->
+        <div style="background: #F5F5F5; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; font-size: 14px;">
+            <span>今日订单：<strong style="color: #2E7D32;">156</strong>笔</span>
+            <span>已支付：<strong style="color: #2E7D32;">120</strong>笔</span>
+            <span>待支付：<strong style="color: #FF9800;">5</strong>笔</span>
+            <span>总金额：<strong style="color: #2E7D32; font-family: 'DIN Alternate';">¥12,480</strong></span>
+          </div>
+        </div>
+
+        <!-- 订单表格 -->
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>订单号</th>
+              <th>手机号</th>
+              <th>票种</th>
+              <th>数量</th>
+              <th>金额</th>
+              <th>游玩日期</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Mock数据：已支付订单 -->
+            <tr>
+              <td style="font-family: 'DIN Alternate';">20260509...7890</td>
+              <td>138****1234</td>
+              <td>成人票</td>
+              <td>2张</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold;">¥160</td>
+              <td>2026-05-09</td>
+              <td><span class="status-tag paid">已支付</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn view" onclick="viewOrder('202605091234567890')">查看</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Mock数据：待支付订单 -->
+            <tr>
+              <td style="font-family: 'DIN Alternate';">20260509...7891</td>
+              <td>139****5678</td>
+              <td>成人票</td>
+              <td>1张</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold;">¥80</td>
+              <td>2026-05-10</td>
+              <td><span class="status-tag pending">待支付(剩余3分)</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn view" onclick="viewOrder('202605091234567891')">查看</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Mock数据：已核销订单 -->
+            <tr>
+              <td style="font-family: 'DIN Alternate';">20260508...7890</td>
+              <td>138****1234</td>
+              <td>成人票</td>
+              <td>2张</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold;">¥160</td>
+              <td>2026-05-08</td>
+              <td><span class="status-tag verified">已核销</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn view" onclick="viewOrder('202605081234567890')">查看</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Mock数据：已退款订单 -->
+            <tr>
+              <td style="font-family: 'DIN Alternate';">20260507...7892</td>
+              <td>137****9012</td>
+              <td>成人票</td>
+              <td>1张</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold; color: #FF6B6B;">¥72(退款)</td>
+              <td>2026-05-07</td>
+              <td><span class="status-tag refunded">已退款</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn view" onclick="viewOrder('202605071234567892')">查看</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Mock数据：已取消订单 -->
+            <tr>
+              <td style="font-family: 'DIN Alternate';">20260506...7893</td>
+              <td>136****3456</td>
+              <td>成人票</td>
+              <td>1张</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold; color: #999999;">¥80</td>
+              <td>2026-05-06</td>
+              <td><span class="status-tag cancelled">已取消</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn view" onclick="viewOrder('202605061234567893')">查看</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ==================== 订单详情弹窗(模拟) ==================== -->
+      <div class="order-detail-modal" id="order-detail-modal" style="display: none;">
+        <h3 class="order-detail-header">订单详情</h3>
+
+        <div class="order-detail-row">
+          <span class="detail-label">订单号</span>
+          <span class="detail-value">202605091234567890</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">用户手机号</span>
+          <span class="detail-value">138****1234</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">票种</span>
+          <span class="detail-value">成人票</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">数量</span>
+          <span class="detail-value">2张</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">金额</span>
+          <span class="detail-value" style="color: #2E7D32;">¥160</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">游玩日期</span>
+          <span class="detail-value">2026-05-09</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">订单状态</span>
+          <span class="status-tag paid">已支付</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">下单时间</span>
+          <span class="detail-value">2026-05-09 16:30:45</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="detail-label">支付时间</span>
+          <span class="detail-value">2026-05-09 16:31:12</span>
+        </div>
+
+        <!-- 退款按钮(仅已支付订单显示) -->
+        <button class="btn btn-warning" style="width: 100%; margin-top: 16px;" onclick="handleRefund()">
+          处理退款
+        </button>
+
+        <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="closeOrderDetail()">
+          关闭
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>青山绿水景区管理后台</p>
+      <p style="margin-top: 8px;">咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="../assets/js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    /**
+     * 搜索订单
+     */
+    function searchOrders() {
+      const date = document.getElementById("filter-date").value;
+      const phone = document.getElementById("filter-phone").value;
+      const status = document.getElementById("filter-status").value;
+
+      // Mock数据：模拟搜索
+      showToast(`搜索条件：日期${date} 手机${phone} 状态${status}`, "info");
+
+      // 实际项目中会调用API并刷新订单列表
+    }
+
+    /**
+     * 查看订单详情
+     * @param {string} orderId 订单号
+     */
+    function viewOrder(orderId) {
+      // Mock数据：显示订单详情弹窗
+      const modal = document.getElementById("order-detail-modal");
+      modal.style.display = "block";
+
+      showToast(`查看订单：${orderId}`, "info");
+    }
+
+    /**
+     * 关闭订单详情弹窗
+     */
+    function closeOrderDetail() {
+      const modal = document.getElementById("order-detail-modal");
+      modal.style.display = "none";
+    }
+
+    /**
+     * 处理退款
+     */
+    function handleRefund() {
+      // Mock数据：模拟退款处理
+      showToast("退款处理中...（实际需调用退款API）", "warning");
+
+      // 实际项目中会调用退款API并更新订单状态
+    }
+
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      initPage();
+      checkAdminLogin();
+    };
+
+    /**
+     * 检查管理员登录状态(模拟)
+     */
+    function checkAdminLogin() {
+      const isLoggedIn = true;
+
+      if (!isLoggedIn) {
+        showToast("请先登录管理后台", "error");
+      }
+    }
+  </script>
+</body>
+</html>

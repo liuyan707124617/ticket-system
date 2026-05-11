@@ -1,0 +1,916 @@
+/*
+ * 票务系统 - 游客端H5样式文件
+ * 基于PRD 8.6品牌视觉规范
+ * 版本：v1.0 | 日期：2026-05-09
+ */
+
+/* ==================== 基础变量 ==================== */
+:root {
+  /* 品牌色 */
+  --primary-color: #2E7D32;      /* 森林绿 - 主色 */
+  --primary-light: #4CAF50;      /* 森林绿浅色 */
+  --primary-dark: #1B5E20;       /* 森林绿深色 */
+
+  /* 功能色 */
+  --success-color: #4CAF50;      /* 成功 */
+  --warning-color: #FF9800;      /* 警告(橙色) */
+  --error-color: #FF6B6B;        /* 错误(红色) */
+  --error-bg: #FFE5E5;           /* 错误背景 */
+
+  /* 背景色 */
+  --bg-white: #FFFFFF;
+  --bg-gray: #F5F5F5;
+  --bg-card: #FFFFFF;
+
+  /* 文字色 */
+  --text-primary: #333333;       /* 正文 */
+  --text-secondary: #999999;     /* 次要文字 */
+  --text-link: #1976D2;          /* 链接 */
+
+  /* 边框色 */
+  --border-gray: #E0E0E0;
+  --border-orange: #FF9800;
+  --border-red: #FF6B6B;
+
+  /* 字体 */
+  --font-chinese: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-number: "DIN Alternate", "Roboto", -apple-system, sans-serif;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 阴影 */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-button: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== 全局基础 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-chinese);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-gray);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding-bottom: 60px; /* 为底部CTA留空间 */
+}
+
+/* ==================== 页面容器 ==================== */
+.page-container {
+  max-width: 428px;
+  margin: 0 auto;
+  background: var(--bg-white);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ==================== 顶部导航 ==================== */
+.page-header {
+  padding: var(--spacing-md);
+  text-align: center;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-gray);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.page-header .logo {
+  height: 60px;
+  display: block;
+  margin: 0 auto var(--spacing-sm);
+}
+
+.page-header .title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.page-header .back-btn {
+  position: absolute;
+  left: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-color);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.page-header .menu-btn {
+  position: absolute;
+  right: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-color);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ==================== 主内容区域 ==================== */
+.page-content {
+  padding: var(--spacing-md);
+  padding-bottom: 120px; /* 为底部固定CTA按钮预留空间 */
+}
+
+/* ==================== 品牌露出 ==================== */
+.brand-section {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.brand-section .logo-large {
+  height: 80px;
+  display: block;
+  margin: 0 auto var(--spacing-md);
+}
+
+.brand-section .brand-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ==================== 卡片样式 ==================== */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.card.selected {
+  border-color: var(--primary-color);
+}
+
+.card.warning {
+  border-color: var(--warning-color);
+}
+
+.card.error {
+  border-color: var(--error-color);
+  background: var(--error-bg);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ==================== 票种卡片 ==================== */
+.ticket-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.ticket-card .ticket-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.ticket-card .ticket-price {
+  font-family: var(--font-number);
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-md);
+}
+
+.ticket-card .ticket-price .unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-right: var(--spacing-xs);
+}
+
+.ticket-card .stock-warning {
+  font-size: 14px;
+  color: var(--warning-color);
+  margin-top: var(--spacing-sm);
+}
+
+.ticket-card .stock-warning.urgent {
+  color: var(--error-color);
+  font-weight: bold;
+  animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* 票种卡片交互反馈 */
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+  border: 2px solid var(--primary-light);
+}
+
+.ticket-card:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-card);
+}
+
+.ticket-card {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* ==================== 按钮 ==================== */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+  min-height: 44px; /* WCAG触控要求 */
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--bg-white);
+  box-shadow: var(--shadow-button);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-primary:active {
+  background: var(--primary-light);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-gray);
+}
+
+.btn-warning {
+  background: var(--warning-color);
+  color: var(--bg-white);
+}
+
+.btn-error {
+  background: var(--error-color);
+  color: var(--bg-white);
+}
+
+.btn-disabled {
+  background: var(--border-gray);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+/* ==================== 固定底部CTA ==================== */
+.bottom-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-md);
+  background: var(--bg-white);
+  border-top: 1px solid var(--border-gray);
+  z-index: 100;
+  max-width: 428px;
+  margin: 0 auto;
+}
+
+.bottom-cta .btn {
+  width: 100%;
+  display: block;
+}
+
+.bottom-cta .price-summary {
+  text-align: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.bottom-cta .price-summary .total {
+  font-family: var(--font-number);
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/* ==================== 核销码 ==================== */
+.qrcode-container {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.qrcode-container .qrcode {
+  width: 200px;
+  height: 200px;
+  display: block;
+  margin: 0 auto;
+  background: var(--bg-white);
+  border: 4px solid var(--primary-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+}
+
+.qrcode-container .qrcode img {
+  width: 100%;
+  height: 100%;
+}
+
+.qrcode-container .refresh-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-sm);
+}
+
+.qrcode-container .refresh-btn {
+  margin-top: var(--spacing-md);
+}
+
+/* ==================== 日历选择器 ==================== */
+.date-picker {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.date-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.date-picker-header .month {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.date-picker-header .nav-btn {
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+.date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.date-picker-grid .day-label {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: var(--spacing-sm);
+}
+
+.date-picker-grid .day-cell {
+  text-align: center;
+  padding: 8px; /* 缩小padding使日历更紧凑 */
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.date-picker-grid .day-cell.disabled {
+  color: var(--border-gray);
+  cursor: not-allowed;
+}
+
+.date-picker-grid .day-cell.available {
+  color: var(--text-primary);
+}
+
+.date-picker-grid .day-cell.available:hover {
+  background: var(--bg-gray);
+}
+
+.date-picker-grid .day-cell.selected {
+  background: var(--primary-color);
+  color: var(--bg-white);
+}
+
+.quick-date-btns {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.quick-date-btns .btn {
+  flex: 1;
+}
+
+/* ==================== 数量选择器 ==================== */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+}
+
+.quantity-selector .minus-btn,
+.quantity-selector .plus-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-gray);
+  color: var(--primary-color);
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.quantity-selector .minus-btn:active,
+.quantity-selector .plus-btn:active {
+  background: var(--border-gray);
+}
+
+.quantity-selector .quantity {
+  font-family: var(--font-number);
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-primary);
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ==================== 折叠面板 ==================== */
+.collapsible {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.collapsible-header {
+  padding: var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.collapsible-header .title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.collapsible-header .arrow {
+  color: var(--text-secondary);
+  transition: transform 0.3s;
+}
+
+.collapsible-header.active .arrow {
+  transform: rotate(180deg);
+}
+
+.collapsible-content {
+  padding: var(--spacing-md);
+  display: none;
+}
+
+.collapsible-content.active {
+  display: block;
+}
+
+.collapsible-content ul {
+  list-style: none;
+}
+
+.collapsible-content li {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.collapsible-content li:last-child {
+  border-bottom: none;
+}
+
+/* ==================== 状态提示 ==================== */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-badge.pending {
+  background: var(--warning-color);
+  color: var(--bg-white);
+}
+
+.status-badge.paid {
+  background: var(--primary-color);
+  color: var(--bg-white);
+}
+
+.status-badge.success {
+  background: var(--success-color);
+  color: var(--bg-white);
+}
+
+.status-badge.error {
+  background: var(--error-color);
+  color: var(--bg-white);
+}
+
+.status-badge.disabled {
+  background: var(--border-gray);
+  color: var(--text-secondary);
+}
+
+/* ==================== Toast提示 ==================== */
+.toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  background: var(--primary-color);
+  color: var(--bg-white);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  z-index: 1000;
+  max-width: 300px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.toast.error {
+  background: var(--error-color);
+}
+
+.toast.success {
+  background: var(--success-color);
+}
+
+/* ==================== 加载状态 ==================== */
+.skeleton {
+  background: linear-gradient(90deg, var(--border-gray) 25%, var(--bg-gray) 50%, var(--border-gray) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-card {
+  height: 120px;
+  margin-bottom: var(--spacing-md);
+}
+
+.skeleton-text {
+  height: 16px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.skeleton-text.short {
+  width: 60%;
+}
+
+/* 骨架屏增强样式 */
+.skeleton-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  margin: 0 auto 16px;
+}
+
+.skeleton-price {
+  height: 28px;
+  width: 100px;
+  margin: 16px auto;
+}
+
+.skeleton-btn {
+  height: 44px;
+  width: 80%;
+  margin: 16px auto 0;
+}
+
+/* Logo旋转加载动画(PRD 9.4) */
+.loading-logo {
+  animation: logo-spin 0.5s linear infinite;
+}
+
+@keyframes logo-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 加载文案样式 */
+.loading-text {
+  font-size: 12px;
+  color: #999999;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ==================== 库存预警闪烁动画(PRD 9.4) ==================== */
+/* 库存<10张时数字从#FF6B6B变到#FFFFFF，周期0.5s */
+.stock-blink {
+  animation: stock-flash 0.5s ease-in-out infinite;
+}
+
+@keyframes stock-flash {
+  0%, 100% { color: #FF6B6B; }
+  50% { color: #FFFFFF; }
+}
+
+/* 库存预警等级样式 */
+.stock-normal {
+  display: none; /* >50张不显示库存 */
+}
+
+.stock-warning { /* 10-50张 */
+  color: #FF9800;
+  font-size: 14px;
+}
+
+.stock-urgent { /* 5-10张 */
+  color: #FF6B6B;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.stock-critical { /* <5张 */
+  color: #FF6B6B;
+  font-size: 18px;
+  font-weight: bold;
+  animation: stock-flash 0.5s ease-in-out infinite;
+}
+
+/* 票种卡片库存预警边框 */
+.ticket-card.stock-warning-border {
+  border: 2px solid #FF9800;
+}
+
+.ticket-card.stock-urgent-border {
+  border: 2px solid #FF6B6B;
+}
+
+.ticket-card.stock-critical-border {
+  border: 2px solid #FF6B6B;
+  background: #FFE5E5;
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.empty-state .empty-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--spacing-md);
+  opacity: 0.3;
+}
+
+.empty-state .empty-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-state .empty-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ==================== 成功动画 ==================== */
+.success-animation {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.success-animation .success-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto var(--spacing-md);
+  background: var(--success-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scale-in 0.3s ease-out;
+}
+
+.success-animation .success-icon svg {
+  width: 40px;
+  height: 40px;
+  color: var(--bg-white);
+}
+
+@keyframes scale-in {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+.success-animation .success-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.success-animation .success-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ==================== 订单详情 ==================== */
+.order-detail {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.order-detail .detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.order-detail .detail-row:last-child {
+  border-bottom: none;
+}
+
+.order-detail .detail-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.order-detail .detail-value {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.order-detail .detail-value.number {
+  font-family: var(--font-number);
+}
+
+/* ==================== 响应式大字模式 ==================== */
+.large-text-mode {
+  font-size: 18px;
+}
+
+.large-text-mode .ticket-price {
+  font-size: 32px;
+}
+
+.large-text-mode .btn {
+  min-height: 60px;
+  font-size: 18px;
+}
+
+.large-text-mode .qrcode {
+  width: 220px;
+  height: 220px;
+}
+
+/* ==================== 微信H5适配 ==================== */
+@media screen and (max-width: 320px) {
+  .page-container {
+    max-width: 320px;
+  }
+
+  .ticket-card {
+    padding: var(--spacing-md);
+  }
+
+  .ticket-price {
+    font-size: 20px;
+  }
+
+  .qrcode {
+    width: 180px;
+    height: 180px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 10px 20px;
+  }
+}
+
+@media screen and (min-width: 428px) {
+  .page-container {
+    max-width: 428px;
+  }
+
+  .ticket-card {
+    padding: var(--spacing-xl);
+  }
+
+  .ticket-price {
+    font-size: 28px;
+  }
+
+  .qrcode {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ==================== 页面底部官方入口 ==================== */
+.page-footer {
+  text-align: center;
+  padding: var(--spacing-md);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.page-footer a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+/* ==================== 管理后台响应式样式 ==================== */
+/* 管理后台表格在小屏下的横向滚动 */
+.admin-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 428px) {
+  /* 管理后台表格响应式 */
+  .admin-table {
+    min-width: 600px; /* 确保表格内容不被压缩 */
+  }
+
+  /* 管理后台表格单元格在移动端缩小padding */
+  .admin-table th,
+  .admin-table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  /* 管理后台操作按钮在小屏下缩小 */
+  .action-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}

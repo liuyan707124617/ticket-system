@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 购票首页</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 顶部导航 ==================== -->
+    <div class="page-header">
+      <!-- Logo(60px) + 景区名称(18pt) -->
+      <img class="logo" src="https://via.placeholder.com/60x60/2E7D32/FFFFFF?text=青山绿水" alt="青山绿水景区Logo">
+      <h1 class="title">青山绿水景区</h1>
+
+      <!-- 我的订单入口(右上角图标) -->
+      <a href="order.html" class="menu-btn" title="我的订单">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      </a>
+
+      <!-- 大字模式入口(右上角齿轮图标) -->
+      <div style="position: absolute; right: 60px; top: 50%; transform: translateY(-50%);">
+        <button onclick="toggleLargeTextMode()" style="background: none; border: none; color: #2E7D32; font-size: 20px; cursor: pointer;">
+          ⚙️
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <div class="page-content">
+      <!-- 未完成订单提示条(橙色背景) -->
+      <!-- Mock数据：假设有1个未完成订单 -->
+      <div style="background: #FFF3E0; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="color: #FF9800; font-size: 14px; font-weight: bold;">您有1个未完成订单</span>
+        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px; border-color: #FF9800; color: #FF9800;">
+          继续支付
+        </button>
+      </div>
+
+      <!-- ==================== 票种卡片区域 ==================== -->
+      <!-- 成人票卡片 -->
+      <div class="ticket-card" onclick="navigateTo('buy')">
+        <!-- 票种名称(16pt Bold) -->
+        <h2 class="ticket-name">成人票</h2>
+
+        <!-- 价格(24pt Bold + 森林绿) -->
+        <div class="ticket-price">
+          <span class="unit">¥</span>
+          <span style="font-family: 'DIN Alternate', sans-serif;">80</span>
+          <span class="unit">/人</span>
+        </div>
+
+        <!-- 购票按钮(卡片内的主CTA) -->
+        <button class="btn btn-primary" style="margin-top: 16px;">
+          立即购票
+        </button>
+
+        <!-- 库存预警(仅剩23张 = 橙色) -->
+        <div class="stock-warning">
+          仅剩23张
+        </div>
+      </div>
+
+      <!-- 学生票卡片 -->
+      <div class="ticket-card" onclick="navigateTo('buy')">
+        <h2 class="ticket-name">学生票</h2>
+
+        <div class="ticket-price">
+          <span class="unit">¥</span>
+          <span style="font-family: 'DIN Alternate', sans-serif;">60</span>
+          <span class="unit">/人</span>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top: 16px;">
+          立即购票
+        </button>
+
+        <!-- 库存正常(不显示) -->
+      </div>
+
+      <!-- ==================== 折叠面板：购票须知 ==================== -->
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <span class="title">购票须知</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <ul>
+            <li>实名制购票，每个手机号限购5张</li>
+            <li>购票后30分钟内未支付，订单自动取消</li>
+            <li>核销码仅当日有效，过期需重新刷新</li>
+            <li>旺季时段建议提前购票</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== 折叠面板：退票规则 ==================== -->
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <span class="title">退票规则</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <ul>
+            <li>未核销 + 提前24小时：全额退款</li>
+            <li>未核销 + 提前2-24小时：扣10%手续费</li>
+            <li>未核销 + 提前2小时内：扣30%手续费</li>
+            <li>已核销：不可退票</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== 空状态演示(今日售罄) ==================== -->
+      <!-- Mock数据：假设售罄场景，实际应根据库存动态显示 -->
+      <!--
+      <div class="empty-state">
+        <img class="empty-icon" src="https://via.placeholder.com/80x80/E0E0E0/999999?text=售罄" alt="今日售罄">
+        <h3 class="empty-title">今日票已售罄</h3>
+        <p class="empty-desc">明天有票，建议提前购票</p>
+        <button class="btn btn-primary">查看明日票务</button>
+      </div>
+      -->
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>青山绿水景区官方公众号</p>
+      <p style="margin-top: 8px;">咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      // 初始化页面容器
+      initPage();
+
+      // 检查是否有未完成订单并显示提示
+      if (userData.pendingOrders > 0) {
+        // 提示条已在HTML中硬编码展示
+      }
+
+      // 检查库存状态并显示预警
+      checkStockStatus();
+    };
+
+    /**
+     * 检查库存状态
+     * 根据Mock数据显示库存预警
+     */
+    function checkStockStatus() {
+      // 成人票今日库存：23张(橙色预警)
+      const adultStock = stockData["2026-05-09"];
+      const stockStatus = getStockStatus(adultStock.remainingStock);
+
+      // 应用库存预警样式(已在HTML中硬编码展示)
+      const adultCard = document.querySelectorAll(".ticket-card")[0];
+      const stockWarning = adultCard.querySelector(".stock-warning");
+
+      if (stockStatus.class === "urgent") {
+        stockWarning.classList.add("urgent");
+      } else if (stockStatus.class === "warning") {
+        stockWarning.style.color = "#FF9800";
+      }
+
+      // 如果售罄，显示空状态
+      if (adultStock.remainingStock === 0) {
+        // 需要动态切换显示空状态(代码中已注释展示)
+      }
+    }
+
+    /**
+     * 跳转到购票页
+     * 继承mock-data.js中的navigateTo函数
+     */
+    // 已在mock-data.js中定义
+  </script>
+</body>
+</html>

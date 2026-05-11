@@ -1,0 +1,118 @@
+// 景区票务管理系统 - 数据库模型
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// 用户表（游客）
+model User {
+  id        Int      @id @default(autoincrement())
+  openid    String   @unique @db.VarChar(64)
+  phone     String?  @db.VarChar(20)
+  idCard    String?  @map("id_card") @db.VarChar(18)
+  createdAt DateTime @default(now()) @map("created_at")
+  orders    Order[]
+
+  @@map("users")
+}
+
+// 管理员表
+model Admin {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique @db.VarChar(32)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         String   @default("admin") // admin / verifier
+  permissions  String   @default("[]") @db.JSON // JSON数组
+  createdAt    DateTime @default(now()) @map("created_at")
+  verifyRecords VerifyRecord[]
+
+  @@map("admins")
+}
+
+// 票种表
+model TicketType {
+  id             Int      @id @default(autoincrement())
+  name           String   @db.VarChar(64)
+  basePrice      Decimal  @map("base_price") @db.Decimal(10, 2)
+  unit           String   @default("人") @db.VarChar(10)
+  limitPerUser   Int      @default(5) @map("limit_per_user")
+  status         String   @default("active") // active / inactive
+  createdAt      DateTime @default(now()) @map("created_at")
+  dailyStocks    DailyStock[]
+  orders         Order[]
+
+  @@map("ticket_types")
+}
+
+// 每日库存表
+model DailyStock {
+  id           Int      @id @default(autoincrement())
+  ticketTypeId Int      @map("ticket_type_id")
+  date         DateTime @db.Date
+  totalStock   Int      @map("total_stock")
+  soldCount    Int      @default(0) @map("sold_count")
+  lockedCount  Int      @default(0) @map("locked_count")
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at")
+  ticketType   TicketType @relation(fields: [ticketTypeId], references: [id])
+
+  @@unique([ticketTypeId, date])
+  @@index([date])
+  @@map("daily_stocks")
+}
+
+// 订单表
+model Order {
+  id             Int      @id @default(autoincrement())
+  orderNo        String   @unique @map("order_no") @db.VarChar(32)
+  userId         Int      @map("user_id")
+  ticketTypeId   Int      @map("ticket_type_id")
+  quantity       Int
+  amount         Decimal  @db.Decimal(10, 2)
+  visitDate      DateTime @db.Date
+  status         String   @default("pending") // pending / paid / cancelled / refunded / verified
+  expireTime     DateTime @map("expire_time")
+  createdAt      DateTime @default(now()) @map("created_at")
+  user           User     @relation(fields: [userId], references: [id])
+  ticketType     TicketType @relation(fields: [ticketTypeId], references: [id])
+  paymentRecord  PaymentRecord?
+  verifyRecords  VerifyRecord[]
+
+  @@index([userId, status])
+  @@index([status, expireTime])
+  @@index([visitDate])
+  @@map("orders")
+}
+
+// 支付记录表
+model PaymentRecord {
+  id            Int       @id @default(autoincrement())
+  orderId       Int       @unique @map("order_id")
+  transactionId String?   @map("transaction_id") @db.VarChar(64)
+  amount        Decimal   @db.Decimal(10, 2)
+  paymentTime   DateTime? @map("payment_time")
+  refundAmount  Decimal?  @map("refund_amount") @db.Decimal(10, 2)
+  refundTime    DateTime? @map("refund_time")
+  order         Order     @relation(fields: [orderId], references: [id])
+
+  @@map("payment_records")
+}
+
+// 核销记录表
+model VerifyRecord {
+  id           Int       @id @default(autoincrement())
+  orderId      Int       @map("order_id")
+  qrCodeHash   String    @map("qr_code_hash") @db.VarChar(64)
+  verifyTime   DateTime  @default(now()) @map("verify_time")
+  operatorId   Int       @map("operator_id")
+  deviceId     String?   @map("device_id") @db.VarChar(64)
+  order        Order     @relation(fields: [orderId], references: [id])
+  operator     Admin     @relation(fields: [operatorId], references: [id])
+
+  @@index([orderId])
+  @@index([verifyTime])
+  @@map("verify_records")
+}

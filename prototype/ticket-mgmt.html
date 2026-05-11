@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 票务管理后台</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- 管理后台特定样式 -->
+  <style>
+    /* 管理后台导航栏 */
+    .admin-nav {
+      display: flex;
+      background: #F5F5F5;
+      padding: 8px 16px;
+      border-bottom: 1px solid #E0E0E0;
+      gap: 16px;
+    }
+
+    .admin-nav-item {
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #999999;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .admin-nav-item.active {
+      background: #2E7D32;
+      color: #FFFFFF;
+      font-weight: bold;
+    }
+
+    /* 管理后台表格样式 */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 12px;
+      border: 1px solid #E0E0E0;
+      text-align: left;
+    }
+
+    .admin-table th {
+      background: #F5F5F5;
+      font-weight: bold;
+      color: #333333;
+    }
+
+    .admin-table td {
+      color: #666666;
+    }
+
+    /* 操作按钮组 */
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .action-btn.edit {
+      background: #1976D2;
+      color: #FFFFFF;
+    }
+
+    .action-btn.delete {
+      background: #FF6B6B;
+      color: #FFFFFF;
+    }
+
+    /* 编辑表单样式 */
+    .edit-form {
+      background: #FFFFFF;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      color: #333333;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #E0E0E0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .form-input:focus {
+      border-color: #2E7D32;
+      outline: none;
+    }
+
+    /* 状态标签 */
+    .status-tag {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .status-tag.active {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .status-tag.inactive {
+      background: #FFEBEE;
+      color: #FF6B6B;
+    }
+
+    /* 管理员信息栏 */
+    .admin-header {
+      background: #2E7D32;
+      color: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .logout-btn {
+      color: #FFFFFF;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 管理员顶部信息栏 ==================== -->
+    <div class="admin-header">
+      <div class="admin-info">
+        <!-- 管理员头像 -->
+        <div class="admin-avatar">
+          <img src="https://via.placeholder.com/32x32/2E7D32/FFFFFF?text=管理员" alt="管理员头像">
+        </div>
+        <!-- 管理员角色 -->
+        <span style="font-size: 14px;">票务管理员：张三</span>
+      </div>
+      <!-- 退出登录 -->
+      <a href="#" class="logout-btn">退出</a>
+    </div>
+
+    <!-- ==================== 管理后台导航栏 ==================== -->
+    <div class="admin-nav">
+      <a href="ticket-mgmt.html" class="admin-nav-item active">票务管理</a>
+      <a href="order-mgmt.html" class="admin-nav-item">订单管理</a>
+      <a href="verify-mgmt.html" class="admin-nav-item">核销管理</a>
+    </div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <div class="page-content">
+      <!-- ==================== 页面标题 ==================== -->
+      <h2 style="font-size: 18px; font-weight: bold; color: #333333; margin-bottom: 16px;">票务管理</h2>
+
+      <!-- ==================== 票种列表 ==================== -->
+      <div style="background: #FFFFFF; border-radius: 8px; padding: 16px;">
+        <h3 style="font-size: 14px; font-weight: bold; color: #333333; margin-bottom: 8px;">票种列表</h3>
+
+        <!-- 票种表格 -->
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>票种名称</th>
+              <th>基础价格</th>
+              <th>单用户限购</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 成人票(Mock数据) -->
+            <tr>
+              <td>成人票</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold;">¥80</td>
+              <td>5张</td>
+              <td><span class="status-tag active">上架</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn edit" onclick="editTicket(1)">编辑</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 学生票(Mock数据 - 第二期规划，状态为下架) -->
+            <tr>
+              <td>学生票</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold;">¥60</td>
+              <td>5张</td>
+              <td><span class="status-tag inactive">下架(第二期规划)</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn edit" onclick="editTicket(2)">编辑</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 儿童票(Mock数据 - 第二期规划) -->
+            <tr>
+              <td>儿童票</td>
+              <td style="font-family: 'DIN Alternate'; font-weight: bold;">¥40</td>
+              <td>5张</td>
+              <td><span class="status-tag inactive">下架(第二期规划)</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn edit" onclick="editTicket(3)">编辑</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ==================== 每日库存设置 ==================== -->
+      <div style="background: #FFFFFF; border-radius: 8px; padding: 16px; margin-top: 16px;">
+        <h3 style="font-size: 14px; font-weight: bold; color: #333333; margin-bottom: 8px;">每日库存设置</h3>
+
+        <!-- 日期选择 -->
+        <div class="form-group">
+          <label class="form-label">选择日期</label>
+          <input type="date" class="form-input" value="2026-05-09" id="stock-date">
+        </div>
+
+        <!-- 票种选择 -->
+        <div class="form-group">
+          <label class="form-label">票种</label>
+          <select class="form-input" id="ticket-type-select">
+            <option value="1">成人票</option>
+            <option value="2">学生票(第二期)</option>
+            <option value="3">儿童票(第二期)</option>
+          </select>
+        </div>
+
+        <!-- 库存数量 -->
+        <div class="form-group">
+          <label class="form-label">当日总库存</label>
+          <input type="number" class="form-input" value="100" id="total-stock" min="1">
+        </div>
+
+        <!-- 当前库存信息显示(Mock数据) -->
+        <div style="background: #F5F5F5; padding: 12px; border-radius: 4px; margin-top: 16px;">
+          <p style="font-size: 12px; color: #999999; margin-bottom: 4px;">当前状态：</p>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="font-size: 14px; color: #333333;">总库存：100张</span>
+            <span style="font-size: 14px; color: #FF9800;">已售：77张</span>
+            <span style="font-size: 14px; color: #2E7D32; font-weight: bold;">剩余：23张</span>
+          </div>
+        </div>
+
+        <!-- 保存按钮 -->
+        <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="saveStock()">
+          保存库存设置
+        </button>
+      </div>
+
+      <!-- ==================== 票种编辑弹窗(模拟) ==================== -->
+      <!-- 实际项目中会使用弹窗组件，这里简化为注释展示 -->
+      <!--
+      <div class="edit-form" id="edit-ticket-form" style="display: none;">
+        <h3>编辑票种</h3>
+        <div class="form-group">
+          <label class="form-label">票种名称</label>
+          <input type="text" class="form-input" value="成人票">
+        </div>
+        <div class="form-group">
+          <label class="form-label">基础价格</label>
+          <input type="number" class="form-input" value="80">
+        </div>
+        <div class="form-group">
+          <label class="form-label">单用户限购数量</label>
+          <input type="number" class="form-input" value="5" min="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">状态</label>
+          <select class="form-input">
+            <option value="active">上架</option>
+            <option value="inactive">下架</option>
+          </select>
+        </div>
+        <button class="btn btn-primary">保存</button>
+        <button class="btn btn-secondary" onclick="closeEditForm()">取消</button>
+      </div>
+      -->
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>青山绿水景区管理后台</p>
+      <p style="margin-top: 8px;">咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    /**
+     * 编辑票种
+     * @param {number} ticketId 票种ID
+     */
+    function editTicket(ticketId) {
+      // Mock数据：模拟编辑操作
+      showToast("编辑功能演示：票种ID=" + ticketId, "info");
+
+      // 实际项目中会打开编辑弹窗或跳转编辑页
+      // 这里简化为提示信息
+    }
+
+    /**
+     * 保存库存设置
+     */
+    function saveStock() {
+      const date = document.getElementById("stock-date").value;
+      const ticketType = document.getElementById("ticket-type-select").value;
+      const totalStock = document.getElementById("total-stock").value;
+
+      // Mock数据：模拟保存操作
+      showToast(`库存设置已保存：${date} 成人票 总库存${totalStock}张`, "success");
+
+      // 实际项目中会调用API保存到数据库
+    }
+
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      // 初始化页面容器
+      initPage();
+
+      // 检查管理员登录状态(模拟)
+      checkAdminLogin();
+    };
+
+    /**
+     * 检查管理员登录状态(模拟)
+     */
+    function checkAdminLogin() {
+      // Mock数据：假设管理员已登录
+      const isLoggedIn = true;
+
+      if (!isLoggedIn) {
+        showToast("请先登录管理后台", "error");
+        // 实际项目中会跳转到登录页
+      }
+    }
+  </script>
+</body>
+</html>

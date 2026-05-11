@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 购票</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 顶部导航 ==================== -->
+    <div class="page-header">
+      <!-- 返回按钮(左侧) -->
+      <a href="home.html" class="back-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- 景区名称(16pt) -->
+      <h1 class="title">青山绿水景区</h1>
+    </div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <div class="page-content">
+      <!-- ==================== 票种信息显示 ==================== -->
+      <div class="ticket-card">
+        <h2 class="ticket-name">成人票</h2>
+        <div class="ticket-price">
+          <span class="unit">¥</span>
+          <span style="font-family: 'DIN Alternate', sans-serif;">80</span>
+          <span class="unit">/人</span>
+        </div>
+        <div class="stock-warning">仅剩23张</div>
+      </div>
+
+      <!-- ==================== 选择游玩日期 ==================== -->
+      <div class="date-picker">
+        <div class="date-picker-header">
+          <span class="month">2026年5月</span>
+          <span class="nav-btn">›</span>
+        </div>
+
+        <!-- 日历网格(月历样式) -->
+        <div class="date-picker-grid">
+          <!-- 星期标签 -->
+          <div class="day-label">日</div>
+          <div class="day-label">一</div>
+          <div class="day-label">二</div>
+          <div class="day-label">三</div>
+          <div class="day-label">四</div>
+          <div class="day-label">五</div>
+          <div class="day-label">六</div>
+
+          <!-- 日期单元格(前3天灰色=过去日期) -->
+          <div class="day-cell disabled">1</div>
+          <div class="day-cell disabled">2</div>
+          <div class="day-cell disabled">3</div>
+          <div class="day-cell disabled">4</div>
+          <div class="day-cell disabled">5</div>
+          <div class="day-cell disabled">6</div>
+          <div class="day-cell disabled">7</div>
+          <div class="day-cell disabled">8</div>
+
+          <!-- 今日(9号) - 可选择 -->
+          <div class="day-cell available" onclick="selectDate('2026-05-09')">9</div>
+
+          <!-- 未来日期 - 可选择 -->
+          <div class="day-cell available" onclick="selectDate('2026-05-10')">10</div>
+          <div class="day-cell available" onclick="selectDate('2026-05-11')">11</div>
+          <div class="day-cell available">12</div>
+          <div class="day-cell available">13</div>
+          <div class="day-cell available">14</div>
+          <div class="day-cell available">15</div>
+          <div class="day-cell available">16</div>
+          <div class="day-cell available">17</div>
+          <div class="day-cell available">18</div>
+          <div class="day-cell available">19</div>
+          <div class="day-cell available">20</div>
+          <div class="day-cell available">21</div>
+          <div class="day-cell available">22</div>
+          <div class="day-cell available">23</div>
+          <div class="day-cell available">24</div>
+          <div class="day-cell available">25</div>
+          <div class="day-cell available">26</div>
+          <div class="day-cell available">27</div>
+          <div class="day-cell available">28</div>
+          <div class="day-cell available">29</div>
+          <div class="day-cell available">30</div>
+          <div class="day-cell available">31</div>
+        </div>
+
+        <!-- 快捷日期入口 -->
+        <div class="quick-date-btns">
+          <button class="btn btn-secondary" onclick="selectQuickDate(0)">今天(5月9日)</button>
+          <button class="btn btn-secondary" onclick="selectQuickDate(1)">明天(5月10日)</button>
+          <button class="btn btn-secondary" onclick="selectQuickDate(2)">后天(5月11日)</button>
+        </div>
+      </div>
+
+      <!-- ==================== 选择购票数量 ==================== -->
+      <div class="card">
+        <h3 class="card-title">选择购票数量</h3>
+
+        <!-- 数量选择器(+/-按钮) -->
+        <div class="quantity-selector">
+          <button class="minus-btn" onclick="updateQuantityUI('reduce')">-</button>
+          <span class="quantity" id="quantity-display">1</span>
+          <button class="plus-btn" onclick="updateQuantityUI('add')">+</button>
+        </div>
+
+        <!-- 限购提示 -->
+        <p style="text-align: center; font-size: 12px; color: #999999; margin-top: 16px;">
+          每人限购5张
+        </p>
+      </div>
+
+      <!-- ==================== 购票须知提醒 ==================== -->
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <span class="title">购票须知</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <ul>
+            <li>实名制购票，每个手机号限购5张</li>
+            <li>购票后30分钟内未支付，订单自动取消</li>
+            <li>核销码仅当日有效，过期需重新刷新</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 固定底部CTA：支付按钮 ==================== -->
+    <div class="bottom-cta">
+      <!-- 价格汇总 -->
+      <div class="price-summary">
+        <span style="font-size: 14px; color: #999999;">合计：</span>
+        <span class="total" id="total-price-display">¥80</span>
+      </div>
+
+      <!-- 支付按钮(100%宽度 + 固定底部) -->
+      <button class="btn btn-primary" onclick="handlePayment()">
+        立即支付
+      </button>
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    // 全局变量：当前选择的日期和数量
+    let selectedDate = "2026-05-09"; // 默认今日
+    let selectedQuantity = 1; // 默认1张
+    const ticketPrice = 80; // 成人票单价
+
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      // 初始化页面容器
+      initPage();
+
+      // 高亮今日日期
+      highlightToday();
+
+      // 更新价格显示
+      updatePriceDisplay();
+    };
+
+    /**
+     * 选择日期处理
+     */
+    function selectDate(date) {
+      selectedDate = date;
+
+      // 移除所有选中样式
+      document.querySelectorAll(".day-cell.available").forEach(cell => {
+        cell.classList.remove("selected");
+      });
+
+      // 添加选中样式到当前日期
+      const selectedDay = date.split("-")[2]; // 提取日
+      document.querySelectorAll(".day-cell.available").forEach(cell => {
+        if (cell.textContent === selectedDay) {
+          cell.classList.add("selected");
+        }
+      });
+
+      showToast(`已选择${formatDate(date)}`, "success");
+    }
+
+    /**
+     * 快捷日期选择
+     */
+    function selectQuickDate(daysOffset) {
+      const quickDate = getQuickDateButton(daysOffset);
+      selectedDate = quickDate.value;
+
+      // 移除所有选中样式
+      document.querySelectorAll(".day-cell.available").forEach(cell => {
+        cell.classList.remove("selected");
+      });
+
+      // 高亮对应日期
+      const selectedDay = quickDate.value.split("-")[2];
+      document.querySelectorAll(".day-cell.available").forEach(cell => {
+        if (cell.textContent === selectedDay) {
+          cell.classList.add("selected");
+        }
+      });
+
+      showToast(`已选择${quickDate.label}`, "success");
+    }
+
+    /**
+     * 高亮今日日期
+     */
+    function highlightToday() {
+      const today = new Date().getDate(); // 获取今日日
+      document.querySelectorAll(".day-cell.available").forEach(cell => {
+        if (parseInt(cell.textContent) === today) {
+          cell.classList.add("selected");
+        }
+      });
+    }
+
+    /**
+     * 数量选择UI更新
+     */
+    function updateQuantityUI(action) {
+      // 更新数量(最小1,最大5)
+      selectedQuantity = updateQuantity(action, selectedQuantity, 1, 5);
+
+      // 更新数量显示
+      document.getElementById("quantity-display").textContent = selectedQuantity;
+
+      // 更新价格显示
+      updatePriceDisplay();
+    }
+
+    /**
+     * 更新价格显示
+     */
+    function updatePriceDisplay() {
+      const totalPrice = selectedQuantity * ticketPrice;
+      document.getElementById("total-price-display").textContent = `¥${totalPrice}`;
+    }
+
+    /**
+     * 支付按钮点击处理
+     */
+    function handlePayment() {
+      // 检查是否选择日期
+      if (!selectedDate) {
+        showToast("请选择游玩日期", "error");
+        return;
+      }
+
+      // 检查库存(Mock数据)
+      const stock = stockData[selectedDate];
+      if (stock && stock.remainingStock < selectedQuantity) {
+        showToast(`库存不足，仅剩${stock.remainingStock}张`, "error");
+        return;
+      }
+
+      // 模拟支付处理
+      simulatePayment(function() {
+        // 支付成功后跳转到成功页
+        navigateTo("success");
+      });
+    }
+  </script>
+</body>
+</html>

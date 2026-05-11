@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>青山绿水景区 - 我的订单</title>
+
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 微信H5适配meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <div class="page-container">
+    <!-- ==================== 顶部导航 ==================== -->
+    <div class="page-header">
+      <!-- 返回按钮(左侧) -->
+      <a href="home.html" class="back-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- 景区名称(16pt) -->
+      <h1 class="title">青山绿水景区</h1>
+    </div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <div class="page-content">
+      <!-- ==================== 核销码展示区域 ==================== -->
+      <div class="qrcode-container">
+        <!-- 核销二维码(200x200px + 森林绿边框) -->
+        <div class="qrcode">
+          <!-- 模拟二维码图片 -->
+          <img src="https://via.placeholder.com/200x200/FFFFFF/2E7D32?text=核销码" alt="核销二维码">
+        </div>
+
+        <!-- 动态刷新时间显示 -->
+        <p class="refresh-time">
+          动态刷新时间：<span id="refresh-time-display">17:00:45</span>
+        </p>
+
+        <!-- 刷新按钮(右下角位置) -->
+        <button class="btn btn-secondary refresh-btn" onclick="handleRefreshQRCode()">
+          刷新核销码
+        </button>
+      </div>
+
+      <!-- ==================== 订单详情卡片 ==================== -->
+      <div class="order-detail">
+        <div class="detail-row">
+          <span class="detail-label">订单号</span>
+          <span class="detail-value number">202605091234567890</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">票种</span>
+          <span class="detail-value">成人票</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">数量</span>
+          <span class="detail-value number">2张</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">金额</span>
+          <span class="detail-value number" style="color: #2E7D32;">¥160</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">游玩日期</span>
+          <span class="detail-value">2026年5月9日</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">订单状态</span>
+          <span class="status-badge paid">已支付</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">下单时间</span>
+          <span class="detail-value number">2026-05-09 16:30:45</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">支付时间</span>
+          <span class="detail-value number">2026-05-09 16:31:12</span>
+        </div>
+      </div>
+
+      <!-- ==================== 核销码使用说明 ==================== -->
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <span class="title">核销码使用说明</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <ul>
+            <li>核销码仅当日有效，次日自动失效</li>
+            <li>核销码每30秒自动刷新，防止截图转卖</li>
+            <li>入园时出示核销码给工作人员扫码验证</li>
+            <li>如遇网络问题，可点击"刷新核销码"重新获取</li>
+            <li>离线状态也可展示核销码(已缓存)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== 历史订单列表(示例) ==================== -->
+      <!-- Mock数据：假设有1个已核销订单 -->
+      <div style="margin-top: 24px;">
+        <h3 style="font-size: 14px; font-weight: bold; color: #333333; margin-bottom: 16px;">历史订单</h3>
+
+        <!-- 已核销订单卡片 -->
+        <div class="card" style="border-left: 4px solid #999999;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h4 style="font-size: 14px; font-weight: bold; color: #333333;">成人票 × 2</h4>
+              <p style="font-size: 12px; color: #999999; margin-top: 4px;">游玩日期：2026-05-08</p>
+              <p style="font-size: 12px; color: #999999;">核销时间：14:30</p>
+            </div>
+            <div style="text-align: right;">
+              <span class="status-badge success">已核销</span>
+              <p style="font-size: 14px; color: #333333; font-weight: bold; margin-top: 8px;">¥160</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 待支付订单卡片(橙色边框) -->
+        <div class="card warning" style="border-left: 4px solid #FF9800; margin-top: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h4 style="font-size: 14px; font-weight: bold; color: #333333;">成人票 × 1</h4>
+              <p style="font-size: 12px; color: #999999; margin-top: 4px;">游玩日期：2026-05-10</p>
+              <p style="font-size: 12px; color: #FF9800; font-weight: bold;">
+                剩余时间：<span id="pending-countdown">3分45秒</span>
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <span class="status-badge pending">待支付</span>
+              <p style="font-size: 14px; color: #333333; font-weight: bold; margin-top: 8px;">¥80</p>
+              <button class="btn btn-warning" style="padding: 8px 12px; font-size: 12px; margin-top: 8px;">
+                继续支付
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 空状态演示(无订单) ==================== -->
+      <!-- Mock数据：假设无订单场景 -->
+      <!--
+      <div class="empty-state">
+        <img class="empty-icon" src="https://via.placeholder.com/80x80/E0E0E0/999999?text=无订单" alt="无订单">
+        <h3 class="empty-title">您还没有购票记录</h3>
+        <p class="empty-desc">立即购票，开启美好旅程</p>
+        <button class="btn btn-primary" onclick="navigateTo('home')">立即购票</button>
+      </div>
+      -->
+    </div>
+
+    <!-- ==================== 页面底部 ==================== -->
+    <div class="page-footer">
+      <p>青山绿水景区官方公众号</p>
+      <p style="margin-top: 8px;">咨询电话：<a href="tel:400-123-4567" style="color: #1976D2;">400-123-4567</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== 引入Mock数据 ==================== -->
+  <script src="js/mock-data.js"></script>
+
+  <!-- ==================== 页面交互脚本 ==================== -->
+  <script>
+    /**
+     * 页面加载完成后的初始化
+     */
+    window.onload = function() {
+      // 初始化页面容器
+      initPage();
+
+      // 启动核销码自动刷新计时器(30秒)
+      startAutoRefreshTimer();
+
+      // 启动待支付订单倒计时
+      startPendingOrderCountdown();
+    };
+
+    /**
+     * 核销码自动刷新计时器
+     * 每30秒更新刷新时间显示
+     */
+    function startAutoRefreshTimer() {
+      setInterval(() => {
+        updateRefreshTimeDisplay();
+      }, 30000); // 30秒刷新一次
+    }
+
+    /**
+     * 更新刷新时间显示
+     */
+    function updateRefreshTimeDisplay() {
+      const currentTime = new Date();
+      const hours = currentTime.getHours().toString().padStart(2, "0");
+      const minutes = currentTime.getMinutes().toString().padStart(2, "0");
+      const seconds = currentTime.getSeconds().toString().padStart(2, "0");
+
+      document.getElementById("refresh-time-display").textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    /**
+     * 手动刷新核销码
+     */
+    function handleRefreshQRCode() {
+      // 显示刷新提示
+      showToast("正在刷新核销码...", "info");
+
+      // 模拟刷新(1秒后完成)
+      setTimeout(() => {
+        // 更新刷新时间
+        const newQRCode = refreshQRCode();
+        document.getElementById("refresh-time-display").textContent = newQRCode.qrCodeRefreshTime;
+
+        // 更新二维码图片(模拟)
+        // 实际项目中会重新生成二维码图片URL
+        const qrcodeImg = document.querySelector(".qrcode img");
+        qrcodeImg.src = `https://via.placeholder.com/200x200/FFFFFF/2E7D32?text=${newQRCode.qrCodeHash.substring(0, 8)}`;
+
+        showToast("核销码已刷新", "success");
+      }, 1000);
+    }
+
+    /**
+     * 待支付订单倒计时
+     */
+    function startPendingOrderCountdown() {
+      let remainingSeconds = 225; // 3分45秒 = 225秒
+
+      setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          const countdownText = formatCountdown(remainingSeconds);
+          document.getElementById("pending-countdown").textContent = countdownText;
+        } else {
+          // 倒计时结束，订单自动取消
+          showToast("订单已超时取消", "error");
+          // 刷新页面或移除订单卡片
+        }
+      }, 1000);
+    }
+
+    /**
+     * 格式化倒计时
+     * 继承mock-data.js中的formatCountdown函数
+     */
+    // 已在mock-data.js中定义
+  </script>
+</body>
+</html>
